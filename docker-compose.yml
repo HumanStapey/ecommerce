@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ecommerce
+      POSTGRES_PASSWORD: ecommerce
+      POSTGRES_DB: catalog
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecommerce -d catalog"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  catalog:
+    build: ./services/catalog
+    environment:
+      DATABASE_URL: postgres://ecommerce:ecommerce@postgres:5432/catalog
+      PORT: 3001
+      NODE_ENV: development
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_CATALOG_URL: http://localhost:3001/api
+    ports:
+      - "5173:5173"
+    depends_on:
+      - catalog
+
+volumes:
+  postgres_data:
