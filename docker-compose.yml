@@ -9,6 +9,8 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      # Crea la base "auth" la primera vez que se inicializa el volumen.
+      - ./services/db-init:/docker-entrypoint-initdb.d
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ecommerce -d catalog"]
       interval: 5s
@@ -27,12 +29,29 @@ services:
       postgres:
         condition: service_healthy
 
+  auth:
+    build: ./services/auth
+    environment:
+      DATABASE_URL: postgres://ecommerce:ecommerce@postgres:5432/auth
+      PORT: 3002
+      NODE_ENV: development
+      JWT_SECRET: dev-secret-cambiar-en-produccion
+      JWT_EXPIRES_IN: 1d
+    ports:
+      - "3002:3002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   frontend:
     build: ./frontend
     environment:
       VITE_CATALOG_URL: http://localhost:3001/api
     ports:
       - "5173:5173"
+    volumes:
+      - ./frontend:/app          # monta tu código fuente
+      - /app/node_modules        # preserva node_modules del contenedor
     depends_on:
       - catalog
 

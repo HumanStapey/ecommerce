@@ -5,9 +5,9 @@ React + TypeScript en el frontend, microservicios en NestJS (TypeScript),
 Postgres como base de datos y, más adelante, un servicio de IA en FastAPI.
 Todo se orquesta localmente con Docker Compose.
 
-Estado actual (v0): el servicio de catálogo expone una API de productos y el
-frontend los muestra. Auth, gateway, órdenes y el servicio de IA vienen en las
-siguientes etapas (ver Roadmap).
+Estado actual: el servicio de catálogo expone una API de productos y el
+frontend los muestra. El servicio de auth (usuarios + JWT) ya está disponible.
+Gateway, órdenes y el servicio de IA vienen en las siguientes etapas (ver Roadmap).
 
 ## Cómo correrlo
 
@@ -16,16 +16,35 @@ siguientes etapas (ver Roadmap).
     docker compose exec catalog node dist/products/seed.js
 
 Frontend: http://localhost:5173
-API: http://localhost:3001/api/products
+Catálogo: http://localhost:3001/api/products
+Auth: http://localhost:3002/api/auth
+
+> Si tu volumen de Postgres ya existía antes de agregar el servicio de auth,
+> la base `auth` no se crea sola. Créala una vez con:
+>
+>     docker compose exec postgres psql -U ecommerce -d catalog -c "CREATE DATABASE auth;"
 
 ### Opción B — desarrollo con hot reload
     docker compose up postgres
     cd services/catalog && cp .env.example .env && npm install && npm run start:dev && npm run seed
+    cd services/auth && cp .env.example .env && npm install && npm run start:dev
     cd frontend && cp .env.example .env && npm install && npm run dev
 
+## Servicio de auth (JWT)
+
+Endpoints (bajo http://localhost:3002/api):
+
+- `POST /auth/register` — body `{ email, password, name }` → `{ accessToken, user }`
+- `POST /auth/login` — body `{ email, password }` → `{ accessToken, user }`
+- `GET  /auth/me` — requiere header `Authorization: Bearer <token>`
+
+Los usuarios tienen rol `admin` o `customer` (por defecto `customer`); el rol
+viaja dentro del JWT para que más adelante el catálogo pueda exigir `admin` en
+las escrituras. Las contraseñas se guardan hasheadas con bcrypt.
+
 ## Roadmap
-1. [v0] Catálogo + frontend
-2. Auth / usuarios (JWT)
+1. [x] Catálogo + frontend
+2. [x] Auth / usuarios (JWT)
 3. Gateway
 4. Órdenes + carro + pagos (Stripe test)
 5. Mensajería asíncrona (RabbitMQ/Redis)

@@ -1,0 +1,11 @@
+-- Este script lo ejecuta la imagen oficial de Postgres SOLO la primera vez que
+-- se inicializa el volumen de datos (cuando está vacío).
+--
+-- La base de datos "catalog" la crea POSTGRES_DB en docker-compose.yml; aquí
+-- creamos la base separada para el servicio de auth, respetando el principio
+-- "una base de datos por servicio".
+--
+-- Nota: si el volumen ya tenía datos, este archivo no corre. En ese caso, crear
+-- la base manualmente una sola vez:
+--   docker compose exec postgres psql -U ecommerce -d catalog -c "CREATE DATABASE auth;"
+CREATE DATABASE auth;
