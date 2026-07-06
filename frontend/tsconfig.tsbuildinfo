@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/loginform.tsx","./src/productform.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/cart.tsx","./src/components/header.tsx","./src/components/hero.tsx","./src/components/productcard.tsx"],"version":"5.9.3"}

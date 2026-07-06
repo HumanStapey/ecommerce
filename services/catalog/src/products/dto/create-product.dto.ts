@@ -3,7 +3,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
-  IsUrl,
+  Matches,
   Min,
   MinLength,
 } from 'class-validator';
@@ -30,7 +30,12 @@ export class CreateProductDto {
   @IsOptional()
   stock?: number;
 
-  @IsUrl()
+  // Acepta una URL http(s) o una ruta relativa a la raíz del sitio
+  // (ej. /products/foo.jpg) para imágenes servidas localmente desde public/.
+  @IsString()
+  @Matches(/^(https?:\/\/|\/)\S+$/, {
+    message: 'imageUrl debe ser una URL http(s) o una ruta que empiece con /',
+  })
   @IsOptional()
   imageUrl?: string;
 

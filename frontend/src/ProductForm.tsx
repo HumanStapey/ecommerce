@@ -140,11 +140,11 @@ export function ProductForm({ product, onSubmit, onClose }: Props) {
           </div>
 
           <label className="field">
-            <span className="field__label">URL de imagen</span>
+            <span className="field__label">Imagen (URL o /products/archivo.jpg)</span>
             <input
               className="field__input"
-              type="url"
-              placeholder="https://…"
+              type="text"
+              placeholder="/products/mi-producto.jpg"
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
             />

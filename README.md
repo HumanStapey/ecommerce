@@ -39,8 +39,23 @@ Endpoints (bajo http://localhost:3002/api):
 - `GET  /auth/me` — requiere header `Authorization: Bearer <token>`
 
 Los usuarios tienen rol `admin` o `customer` (por defecto `customer`); el rol
-viaja dentro del JWT para que más adelante el catálogo pueda exigir `admin` en
-las escrituras. Las contraseñas se guardan hasheadas con bcrypt.
+viaja dentro del JWT. Las contraseñas se guardan hasheadas con bcrypt.
+
+### Usuario admin
+
+El registro público solo crea `customer`. Para el admin inicial hay un seed por
+entorno (`ADMIN_EMAIL` / `ADMIN_PASSWORD`):
+
+    docker compose exec auth node dist/seed-admin.js
+    # en dev, dentro de services/auth: npm run seed:admin
+
+### Escrituras del catálogo protegidas
+
+`POST/PATCH/DELETE /api/products` exigen `Authorization: Bearer <token>` con rol
+`admin`; los `GET` son públicos. El catálogo valida el token con el **mismo
+`JWT_SECRET`** que auth (sin gateway todavía). En el frontend, el enlace
+"Gestionar catálogo" (pie de página) abre el login; con sesión admin aparecen
+los controles de crear/editar/eliminar.
 
 ## Roadmap
 1. [x] Catálogo + frontend

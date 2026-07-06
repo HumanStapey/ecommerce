@@ -23,6 +23,8 @@ services:
       DATABASE_URL: postgres://ecommerce:ecommerce@postgres:5432/catalog
       PORT: 3001
       NODE_ENV: development
+      # Mismo secreto que auth: el catálogo valida el JWT en las escrituras.
+      JWT_SECRET: dev-secret-cambiar-en-produccion
     ports:
       - "3001:3001"
     depends_on:
@@ -37,6 +39,8 @@ services:
       NODE_ENV: development
       JWT_SECRET: dev-secret-cambiar-en-produccion
       JWT_EXPIRES_IN: 1d
+      ADMIN_EMAIL: admin@atelier.com
+      ADMIN_PASSWORD: admin12345
     ports:
       - "3002:3002"
     depends_on:
@@ -47,6 +51,7 @@ services:
     build: ./frontend
     environment:
       VITE_CATALOG_URL: http://localhost:3001/api
+      VITE_AUTH_URL: http://localhost:3002/api
     ports:
       - "5173:5173"
     volumes:
