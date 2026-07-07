@@ -19,6 +19,8 @@ async function run() {
     url: process.env.DATABASE_URL,
     entities: [User],
     synchronize: true,
+    ssl:
+      process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
   });
 
   await dataSource.initialize();

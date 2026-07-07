@@ -1,0 +1,50 @@
+# Blueprint de Render: despliega los dos backends NestJS desde este repo.
+# En Render: New + → Blueprint → conecta este repo. Los valores marcados
+# `sync: false` se rellenan a mano en el dashboard (son secretos).
+services:
+  - type: web
+    name: ecommerce-catalog
+    runtime: node
+    plan: free
+    rootDir: services/catalog
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_SSL
+        value: "true"
+      # Deja DB_SYNCHRONIZE=true para el primer deploy (crea las tablas en
+      # Supabase). Puedes ponerlo en "false" una vez creadas.
+      - key: DB_SYNCHRONIZE
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+  - type: web
+    name: ecommerce-auth
+    runtime: node
+    plan: free
+    rootDir: services/auth
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SYNCHRONIZE
+        value: "true"
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: DATABASE_URL
+        sync: false
+      # Debe ser EXACTAMENTE el mismo valor que el JWT_SECRET del catálogo.
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

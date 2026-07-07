@@ -4,36 +4,44 @@ import { Product } from './product.entity';
 
 const sampleProducts: Partial<Product>[] = [
   {
-    name: 'Lentes de sol aviador',
-    description: 'Montura metálica dorada con lentes polarizados.',
-    priceCents: 2990000,
+    name: 'Polera boxy fit negra',
+    description: 'Polera cool.',
+    priceCents: 35000,
     currency: 'CLP',
     stock: 25,
-    imageUrl: 'https://picsum.photos/seed/aviador/600/400',
+    imageUrl: '/products/boxy-t.jpeg',
   },
   {
-    name: 'Lentes ópticos redondos',
-    description: 'Marco de acetato negro, estilo retro.',
-    priceCents: 3490000,
+    name: 'Gorro custom',
+    description: 'Gorro cool.',
+    priceCents: 25900,
     currency: 'CLP',
     stock: 12,
-    imageUrl: 'https://picsum.photos/seed/redondos/600/400',
+    imageUrl: '/products/hat.jpeg',
   },
   {
-    name: 'Lentes deportivos',
-    description: 'Diseño envolvente, livianos y resistentes.',
-    priceCents: 2490000,
+    name: 'Polera Boxy Fit almas gemelas',
+    description: 'Polera cool.',
+    priceCents: 24900,
     currency: 'CLP',
     stock: 0,
-    imageUrl: 'https://picsum.photos/seed/deportivos/600/400',
+    imageUrl: '/products/boxy-t-2.jpeg',
   },
   {
-    name: 'Lentes de lectura +1.5',
-    description: 'Bisagras flexibles, incluye estuche.',
-    priceCents: 1290000,
+    name: 'Pantalones baggy',
+    description: 'Pantalones cool.',
+    priceCents: 45900,
     currency: 'CLP',
     stock: 40,
-    imageUrl: 'https://picsum.photos/seed/lectura/600/400',
+    imageUrl: '/products/pants.jpeg',
+  },
+  {
+    name: 'Nike hoodie custom',
+    description: 'Hoodie cool.',
+    priceCents: 80900,
+    currency: 'CLP',
+    stock: 40,
+    imageUrl: '/products/nike-hoodie.jpeg',
   },
 ];
 
@@ -43,6 +51,8 @@ async function run() {
     url: process.env.DATABASE_URL,
     entities: [Product],
     synchronize: true,
+    ssl:
+      process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
   });
 
   await dataSource.initialize();

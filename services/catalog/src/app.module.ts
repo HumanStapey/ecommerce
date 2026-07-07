@@ -13,9 +13,17 @@ import { Product } from './products/product.entity';
       type: 'postgres',
       url: process.env.DATABASE_URL,
       entities: [Product],
-      // synchronize crea/actualiza tablas automáticamente. Cómodo en
-      // desarrollo, pero en producción se usa migraciones en su lugar.
-      synchronize: process.env.NODE_ENV !== 'production',
+      // synchronize crea/actualiza tablas automáticamente. En dev va solo;
+      // en producción se activa a propósito con DB_SYNCHRONIZE=true (p. ej.
+      // el primer deploy contra Supabase) y luego se puede apagar.
+      synchronize:
+        process.env.DB_SYNCHRONIZE === 'true' ||
+        process.env.NODE_ENV !== 'production',
+      // Supabase (y la mayoría de Postgres gestionados) exige SSL.
+      ssl:
+        process.env.DB_SSL === 'true'
+          ? { rejectUnauthorized: false }
+          : false,
     }),
     ProductsModule,
     AuthModule,

@@ -64,7 +64,7 @@ los controles de crear/editar/eliminar.
 4. Órdenes + carro + pagos (Stripe test)
 5. Mensajería asíncrona (RabbitMQ/Redis)
 6. Servicio de IA (FastAPI)
-7. Despliegue (Vercel + Render + Supabase)
+7. [~] Despliegue (Vercel + Render + Supabase) — ver [DEPLOY.md](DEPLOY.md)
 
 ## Notas
 - synchronize:true crea las tablas solo en desarrollo; en producción se usan migraciones.
