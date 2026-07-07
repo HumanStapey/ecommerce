@@ -7,7 +7,7 @@ services:
     runtime: node
     plan: free
     rootDir: services/catalog
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm run start:prod
     envVars:
       - key: NODE_ENV
@@ -28,7 +28,7 @@ services:
     runtime: node
     plan: free
     rootDir: services/auth
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm run start:prod
     envVars:
       - key: NODE_ENV
